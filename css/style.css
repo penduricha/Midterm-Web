@@ -1,121 +1,339 @@
-*{
-    margin:0;
+/* ============================================================
+   DEMO GIANG VIEN - Tien si Fullstack
+   De thi: CATH GK DHTTH17 - DE 1 (Pawsitively Pet Clinic)
+   Yeu cau trong PDF:
+     - Khung trang nam giua trinh duyet, width = 960px
+     - Font "Times New Roman"
+     - Menu hover: chu mau Blue, nen #f2f7fd
+     - Section 1: title <h3> mau Blue, form canh giua, nut #4de2c7
+     - Section 3: khung #1a4e8d, font Times New Roman size 13
+     - Section 4: title <h3> mau Blue, noi dung size 13
+   Toan bo inline style cua bai cu da chuyen het ra file CSS nay.
+   Luu y "media function": dung @media query de responsive
+   + media element (<audio>) o cuoi trang.
+   ============================================================ */
+
+* {
+    margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
-.background-web{
-    width: auto;
-    height: auto;
-    display: flex;
-    justify-content: center; 
+body {
+    /* Yeu cau cua de thi: font Times New Roman toan trang */
+    font-family: "Times New Roman", Georgia, serif;
+    background-color: #eef4fb;
 }
 
-.container{
-    width: 960px;
-    height: 800px;
+/* ---------- Layout chinh: khung 960px canh giua ---------- */
+.container {
+    width: 960px;              /* dung yeu cau de thi */
+    max-width: 100%;           /* media: kh tran man hinh nho */
+    min-height: 100vh;
+    margin: 20px auto;         /* nam giua trinh duyet */
+    background: #ffffff;
     border: 1px solid rgb(143, 189, 226);
-    margin-top: 1%;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
-.nav-header{
-    width: 100%;
+/* ---------- NAV ---------- */
+.nav-header {
+    height: 60px;
     display: flex;
-    flex: 1;
-    margin-top: 5px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    border-bottom: 1px solid #f2f7fd;
 }
 
-.nav-left{
-    flex: 1 1 100px;
-    display:flex;
-    padding-left: 8%;
-}
-
-.nav-right{
-    flex: 1 1 100px;
+.brand {
     display: flex;
-    justify-content: center;
+    align-items: center;
 }
 
-.group-button-menu{
-    height: 100%;
-    width: 95%;
-    display: flex;
+.brand img {
+    width: 34px;
+    height: 34px;
 }
 
-.button-menu{
-    width: 100%;
-    height: 100%;
-    background-color: transparent;
+.brand span {
+    margin-left: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #1a4e8d;
+}
+
+.menu a {
+    display: inline-block;
+    padding: 8px 14px;
+    margin-left: 4px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.25s ease;   /* media function: animation hover */
+}
+
+/* Yeu cau de thi: hover -> chu Blue, nen #f2f7fd */
+.menu a:hover {
+    color: blue;
+    background-color: #f2f7fd;
+}
+
+/* Hamburger chi hien thi tren mobile (xem media query ben duoi) */
+.hamburger {
+    display: none;
+    font-size: 26px;
+    background: none;
     border: none;
     cursor: pointer;
-    border-radius: 5px;
-}
-
-.button-menu:hover{
     color: #1a4e8d;
-    background-color: #f2f7fd;
-    font-weight: bold;
 }
 
-.section-start,.section-end{
-    height: 100px;
-    width:100%;
-    flex: 8;
+/* ---------- SECTION 1 + 2 ---------- */
+.section-start {
     display: flex;
-}
-
-.section-1{
-    flex: 1 1 100px;
-    display: flex;
-    padding-left: 5%;
+    flex: 1;
     align-items: center;
+    padding: 20px 4%;
 }
 
-.section-2{
-    flex: 1 1 100px;
+.section-1 {
+    flex: 1;
+    display: flex;
+    justify-content: center;   /* noi dung canh giua theo de */
+}
+
+.card-appointment {
+    width: 85%;
+    max-width: 380px;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Section 1: tieu de <h3> mau Blue */
+.section-1 h3 {
+    color: blue;
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.section-1 .subtitle {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 18px;
+}
+
+.btn-appointment {
+    background-color: #4de2c7;  /* ma mau theo de thi */
+    border: none;
+    border-radius: 20px;
+    padding: 12px 30px;
+    width: 80%;
+    font-size: 15px;
+    font-weight: bold;
+    color: #0b3d2e;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* media function */
+}
+
+.btn-appointment:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(77, 226, 199, 0.5);
+}
+
+.input-pet {
+    display: block;
+    width: 90%;
+    margin: 15px auto 0;
+    padding: 10px 12px;
+    border: 1px solid #bcd6ee;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-msg {
+    min-height: 20px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #d33;
+}
+
+.form-msg.ok { color: #0a8f5b; }
+
+/* Section 2: hinh anh kich thuoc phu hop */
+.section-2 {
+    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.section-3{
-    flex: 1 1 100px;
-    display: flex;
-    align-items: center;
-    justify-content: right;
+.section-2 img {
+    width: 300px;
+    max-width: 100%;   /* media: anh co gian tren man nho */
+    height: auto;
 }
 
-.section-4{
-    flex: 1 1 100px;
-    padding-top: 40px;
-    padding-bottom: 40px;
-    justify-content: space-between;
+/* ---------- SECTION 3 + 4 ---------- */
+.section-end {
+    display: flex;
+    align-items: stretch;
+    padding: 10px 4% 30px;
+    gap: 20px;
+}
+
+.section-3 {
+    flex: 1;
     display: flex;
     flex-direction: column;
+    gap: 10px;
+}
+
+/* Section 3: khung mau #1a4e8d, font Times New Roman size 13 */
+.box-visit {
+    background-color: #1a4e8d;
+    color: #fff;
+    font-family: "Times New Roman", serif;
+    font-size: 13px;          /* dung size 13 theo de */
+    border-radius: 6px;
+    padding: 16px;
+    line-height: 1.5;
+}
+
+.box-visit strong { font-size: 14px; }
+
+.section-3 img {
+    width: 100%;
+    height: auto;             /* media: gi ti le anh */
+    border-radius: 6px;
+}
+
+/* Section 4: title <h3> Blue, noi dung size 13 */
+.section-4 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding-right: 2%;
+}
+
+.section-4 h3 {
+    color: blue;
+    font-size: 22px;
+}
+
+.section-4 p {
+    font-family: "Times New Roman", serif;
+    font-size: 13px;          /* size 13 theo de thi */
+    line-height: 1.6;
+    color: #444;
+}
+
+/* ---------- FOOTER ---------- */
+.footer-start {
+    background: #f2f7fd;
+    padding: 14px 8%;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
 }
 
-.view-visit{
-    height: 90%;
-    width: 48%;
-    border-radius: 4px;
+.social-list {
+    display: flex;
+    gap: 12px;
 }
 
-
-
-.footer-start,.footer-end{
-    width:100%;
-    flex: 2;
-    align-items: center;
+/* Media function: hieu ung hover cho anh mang xa hoi */
+.social-list a img {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.paragraph{
-    font-family: Arial, Helvetica, sans-serif;
+.social-list a:hover img {
+    transform: scale(1.2) rotate(6deg);
+    opacity: 0.85;
 }
 
-.image-social-network{
-    width: 15%;
-    height: auto;
+.footer-end {
+    text-align: center;
+    padding: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #1a4e8d;
+}
+
+/* Audio ngu (media element) an khi chua phat */
+.audio-panel {
+    display: none;
+    text-align: center;
+    padding: 10px;
+    background: #eafaf5;
+}
+
+.audio-panel.visible { display: block; }
+
+/* ============================================================
+   MEDIA FUNCTIONS / RESPONSIVE (Yeu cau "luu y ki media")
+   ============================================================ */
+
+/* Tablet va man hinh nho hon 960px */
+@media (max-width: 960px) {
+    .container { width: 100%; margin: 0; border: none; }
+    .section-2 img { width: 240px; }
+}
+
+/* Mobile: ru xuong 1 cot + menu hamburger */
+@media (max-width: 640px) {
+    .nav-header { position: relative; }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        background: #fff;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        flex-direction: column;
+        padding: 10px 0;
+        z-index: 10;
+    }
+
+    /* Lop nay dc JS bat/tat khi bam hamburger */
+    .menu.open { display: flex; }
+
+    .menu a { margin: 4px 10%; text-align: center; }
+
+    .hamburger { display: block; }
+
+    .section-start,
+    .section-end {
+        flex-direction: column;   /* cac section xep doc */
+    }
+
+    .section-1, .section-2, .section-3, .section-4 {
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    .footer-start {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* In an: an nen, an audio, an nut */
+@media print {
+    body { background: #fff; }
+    .container { border: none; width: 100%; }
+    .btn-appointment, .audio-panel, .hamburger { display: none !important; }
 }
